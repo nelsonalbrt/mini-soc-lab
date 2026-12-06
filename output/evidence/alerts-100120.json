@@ -1,0 +1,385 @@
+[
+  {
+    "timestamp": "2026-12-06T12:10:56.495+0000",
+    "rule": {
+      "level": 10,
+      "description": "SOC-LAB: File di folder rahasia C:\\LabSecrets berubah/ditambah/dihapus",
+      "id": "100120",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "soc_lab"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "win-endpoint",
+      "ip": "192.168.56.102"
+    },
+    "manager": {
+      "name": "wazuh-server"
+    },
+    "id": "1796559056.9706474",
+    "full_log": "File 'c:\\labsecrets\\gaji-karyawan.txt' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '155' to '208'\nOld modification time was: '1796558707', now it is '1796559048'\nOld md5sum was: '4bd97583c31737636c92396e1dcd0504'\nNew md5sum is : 'afe3e0d152a43dfc777f000c99d5f72d'\nOld sha1sum was: 'ef8668d71748b8be1f69e2eda7fda92955031e3a'\nNew sha1sum is : '098e78241109fbeaac6265c948c048ff917121f8'\nOld sha256sum was: 'b20cfcbb17940e942787f02fd68acc5205ee808ddbfe5f2425f43b975a7616dc'\nNew sha256sum is : '4292785a5730af99bfa66ef88b0dd2ef85a2f5600d1d8f0d35ee5c0ce91f7d6f'\n",
+    "syscheck": {
+      "path": "c:\\labsecrets\\gaji-karyawan.txt",
+      "mode": "realtime",
+      "size_before": "155",
+      "size_after": "208",
+      "win_perm_after": [
+        {
+          "name": "Administrators",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "WRITE_DAC",
+            "WRITE_OWNER",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "SYSTEM",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "WRITE_DAC",
+            "WRITE_OWNER",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "Users",
+          "allowed": [
+            "READ_CONTROL",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "READ_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "Authenticated Users",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        }
+      ],
+      "uid_after": "S-1-5-32-544",
+      "md5_before": "4bd97583c31737636c92396e1dcd0504",
+      "md5_after": "afe3e0d152a43dfc777f000c99d5f72d",
+      "sha1_before": "ef8668d71748b8be1f69e2eda7fda92955031e3a",
+      "sha1_after": "098e78241109fbeaac6265c948c048ff917121f8",
+      "sha256_before": "b20cfcbb17940e942787f02fd68acc5205ee808ddbfe5f2425f43b975a7616dc",
+      "sha256_after": "4292785a5730af99bfa66ef88b0dd2ef85a2f5600d1d8f0d35ee5c0ce91f7d6f",
+      "attrs_after": [
+        "ARCHIVE"
+      ],
+      "uname_after": "Administrators",
+      "mtime_before": "2026-12-06T12:05:07",
+      "mtime_after": "2026-12-06T12:10:48",
+      "diff": "---\n> baris baru ditambahkan attacker 12/06/2026 12:10:48\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T12:18:54.217+0000",
+    "rule": {
+      "level": 10,
+      "description": "SOC-LAB: File di folder rahasia C:\\LabSecrets berubah/ditambah/dihapus",
+      "id": "100120",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "soc_lab"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "win-endpoint",
+      "ip": "192.168.56.102"
+    },
+    "manager": {
+      "name": "wazuh-server"
+    },
+    "id": "1796559534.10932312",
+    "full_log": "File 'c:\\labsecrets\\gaji-karyawan.txt' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '208' to '261'\nOld modification time was: '1796559048', now it is '1796559486'\nOld md5sum was: 'afe3e0d152a43dfc777f000c99d5f72d'\nNew md5sum is : '4e81718a5661f8e3dbe6ee5ff3aff27d'\nOld sha1sum was: '098e78241109fbeaac6265c948c048ff917121f8'\nNew sha1sum is : '5df38cb1d647d5d87540506033ebf36dc16defb8'\nOld sha256sum was: '4292785a5730af99bfa66ef88b0dd2ef85a2f5600d1d8f0d35ee5c0ce91f7d6f'\nNew sha256sum is : '151e60bec2f79a1a9c40aea08cdb67f747e7a032987c147a4077ac196b677f83'\n",
+    "syscheck": {
+      "path": "c:\\labsecrets\\gaji-karyawan.txt",
+      "mode": "realtime",
+      "size_before": "208",
+      "size_after": "261",
+      "win_perm_after": [
+        {
+          "name": "Administrators",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "WRITE_DAC",
+            "WRITE_OWNER",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "SYSTEM",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "WRITE_DAC",
+            "WRITE_OWNER",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "Users",
+          "allowed": [
+            "READ_CONTROL",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "READ_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "Authenticated Users",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        }
+      ],
+      "uid_after": "S-1-5-32-544",
+      "md5_before": "afe3e0d152a43dfc777f000c99d5f72d",
+      "md5_after": "4e81718a5661f8e3dbe6ee5ff3aff27d",
+      "sha1_before": "098e78241109fbeaac6265c948c048ff917121f8",
+      "sha1_after": "5df38cb1d647d5d87540506033ebf36dc16defb8",
+      "sha256_before": "4292785a5730af99bfa66ef88b0dd2ef85a2f5600d1d8f0d35ee5c0ce91f7d6f",
+      "sha256_after": "151e60bec2f79a1a9c40aea08cdb67f747e7a032987c147a4077ac196b677f83",
+      "attrs_after": [
+        "ARCHIVE"
+      ],
+      "uname_after": "Administrators",
+      "mtime_before": "2026-12-06T12:10:48",
+      "mtime_after": "2026-12-06T12:18:06",
+      "diff": "---\n> baris baru ditambahkan attacker 12/06/2026 12:18:06\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T12:18:57.085+0000",
+    "rule": {
+      "level": 10,
+      "description": "SOC-LAB: File di folder rahasia C:\\LabSecrets berubah/ditambah/dihapus",
+      "id": "100120",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "local",
+        "soc_lab"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "win-endpoint",
+      "ip": "192.168.56.102"
+    },
+    "manager": {
+      "name": "wazuh-server"
+    },
+    "id": "1796559537.10975807",
+    "full_log": "File 'c:\\labsecrets\\exfil.txt' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "c:\\labsecrets\\exfil.txt",
+      "mode": "realtime",
+      "size_after": "16",
+      "win_perm_after": [
+        {
+          "name": "Administrators",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "WRITE_DAC",
+            "WRITE_OWNER",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "SYSTEM",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "WRITE_DAC",
+            "WRITE_OWNER",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "Users",
+          "allowed": [
+            "READ_CONTROL",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "READ_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES"
+          ]
+        },
+        {
+          "name": "Authenticated Users",
+          "allowed": [
+            "DELETE",
+            "READ_CONTROL",
+            "SYNCHRONIZE",
+            "READ_DATA",
+            "WRITE_DATA",
+            "APPEND_DATA",
+            "READ_EA",
+            "WRITE_EA",
+            "EXECUTE",
+            "READ_ATTRIBUTES",
+            "WRITE_ATTRIBUTES"
+          ]
+        }
+      ],
+      "uid_after": "S-1-5-32-544",
+      "md5_after": "4169e48e89352e886870962c474cf9cd",
+      "sha1_after": "7c2607d61c1196fbbeb365690f21ffe14c0bc08b",
+      "sha256_after": "94e2c080aa61af065717f318070da862960b8b4c9d25b1736124b0e9fbf4706d",
+      "attrs_after": [
+        "ARCHIVE"
+      ],
+      "uname_after": "Administrators",
+      "mtime_after": "2026-12-06T12:18:10",
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  }
+]

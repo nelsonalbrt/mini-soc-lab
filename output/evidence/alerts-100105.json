@@ -1,0 +1,78 @@
+[
+  {
+    "timestamp": "2026-12-06T12:09:39.553+0000",
+    "rule": {
+      "level": 8,
+      "description": "SOC-LAB: Perintah discovery akun/domain terdeteksi",
+      "id": "100105",
+      "mitre": {
+        "id": [
+          "T1087"
+        ],
+        "tactic": [
+          "Discovery"
+        ],
+        "technique": [
+          "Account Discovery"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "soc_lab"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "win-endpoint",
+      "ip": "192.168.56.102"
+    },
+    "manager": {
+      "name": "wazuh-server"
+    },
+    "id": "1796558979.9399603",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4688\",\"version\":\"2\",\"level\":\"0\",\"task\":\"13312\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-12-06T12:09:09.9279884Z\",\"eventRecordID\":\"20377\",\"processID\":\"4\",\"threadID\":\"216\",\"channel\":\"Security\",\"computer\":\"DESKTOP-99KCQ8G\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"A new process has been created.\\r\\n\\r\\nCreator Subject:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-3003332119-987175973-4193061902-1001\\r\\n\\tAccount Name:\\t\\tvagrant\\r\\n\\tAccount Domain:\\t\\tDESKTOP-99KCQ8G\\r\\n\\tLogon ID:\\t\\t0x888E68\\r\\n\\r\\nTarget Subject:\\r\\n\\tSecurity ID:\\t\\tS-1-0-0\\r\\n\\tAccount Name:\\t\\t-\\r\\n\\tAccount Domain:\\t\\t-\\r\\n\\tLogon ID:\\t\\t0x0\\r\\n\\r\\nProcess Information:\\r\\n\\tNew Process ID:\\t\\t0x1298\\r\\n\\tNew Process Name:\\tC:\\\\Windows\\\\System32\\\\whoami.exe\\r\\n\\tToken Elevation Type:\\t%%1936\\r\\n\\tMandatory Label:\\t\\tS-1-16-12288\\r\\n\\tCreator Process ID:\\t0x1810\\r\\n\\tCreator Process Name:\\tC:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\n\\tProcess Command Line:\\t\\\"C:\\\\Windows\\\\system32\\\\whoami.exe\\\" /all\\r\\n\\r\\nToken Elevation Type indicates the type of token that was assigned to the new process in accordance with User Account Control policy.\\r\\n\\r\\nType 1 is a full token with no privileges removed or groups disabled.  A full token is only used if User Account Control is disabled or if the user is the built-in Administrator account or a service account.\\r\\n\\r\\nType 2 is an elevated token with no privileges removed or groups disabled.  An elevated token is used when User Account Control is enabled and the user chooses to start the program using Run as administrator.  An elevated token is also used when an application is configured to always require administrative privilege or to always require maximum privilege, and the user is a member of the Administrators group.\\r\\n\\r\\nType 3 is a limited token with administrative privileges removed and administrative groups disabled.  The limited token is used when User Account Control is enabled, the application does not require administrative privilege, and the user does not choose to start the program using Run as administrator.\\\"\"},\"eventdata\":{\"subjectUserSid\":\"S-1-5-21-3003332119-987175973-4193061902-1001\",\"subjectUserName\":\"vagrant\",\"subjectDomainName\":\"DESKTOP-99KCQ8G\",\"subjectLogonId\":\"0x888e68\",\"newProcessId\":\"0x1298\",\"newProcessName\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\whoami.exe\",\"tokenElevationType\":\"%%1936\",\"processId\":\"0x1810\",\"commandLine\":\"\\\\\\\"C:\\\\\\\\Windows\\\\\\\\system32\\\\\\\\whoami.exe\\\\\\\" /all\",\"targetUserSid\":\"S-1-0-0\",\"targetLogonId\":\"0x0\",\"parentProcessName\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"mandatoryLabel\":\"S-1-16-12288\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Security-Auditing",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "eventID": "4688",
+          "version": "2",
+          "level": "0",
+          "task": "13312",
+          "opcode": "0",
+          "keywords": "0x8020000000000000",
+          "systemTime": "2026-12-06T12:09:09.9279884Z",
+          "eventRecordID": "20377",
+          "processID": "4",
+          "threadID": "216",
+          "channel": "Security",
+          "computer": "DESKTOP-99KCQ8G",
+          "severityValue": "AUDIT_SUCCESS",
+          "message": "\"A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-21-3003332119-987175973-4193061902-1001\r\n\tAccount Name:\t\tvagrant\r\n\tAccount Domain:\t\tDESKTOP-99KCQ8G\r\n\tLogon ID:\t\t0x888E68\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Name:\t\t-\r\n\tAccount Domain:\t\t-\r\n\tLogon ID:\t\t0x0\r\n\r\nProcess Information:\r\n\tNew Process ID:\t\t0x1298\r\n\tNew Process Name:\tC:\\Windows\\System32\\whoami.exe\r\n\tToken Elevation Type:\t%%1936\r\n\tMandatory Label:\t\tS-1-16-12288\r\n\tCreator Process ID:\t0x1810\r\n\tCreator Process Name:\tC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\n\tProcess Command Line:\t\"C:\\Windows\\system32\\whoami.exe\" /all\r\n\r\nToken Elevation Type indicates the type of token that was assigned to the new process in accordance with User Account Control policy.\r\n\r\nType 1 is a full token with no privileges removed or groups disabled.  A full token is only used if User Account Control is disabled or if the user is the built-in Administrator account or a service account.\r\n\r\nType 2 is an elevated token with no privileges removed or groups disabled.  An elevated token is used when User Account Control is enabled and the user chooses to start the program using Run as administrator.  An elevated token is also used when an application is configured to always require administrative privilege or to always require maximum privilege, and the user is a member of the Administrators group.\r\n\r\nType 3 is a limited token with administrative privileges removed and administrative groups disabled.  The limited token is used when User Account Control is enabled, the application does not require administrative privilege, and the user does not choose to start the program using Run as administrator.\""
+        },
+        "eventdata": {
+          "subjectUserSid": "S-1-5-21-3003332119-987175973-4193061902-1001",
+          "subjectUserName": "vagrant",
+          "subjectDomainName": "DESKTOP-99KCQ8G",
+          "subjectLogonId": "0x888e68",
+          "newProcessId": "0x1298",
+          "newProcessName": "C:\\\\Windows\\\\System32\\\\whoami.exe",
+          "tokenElevationType": "%%1936",
+          "processId": "0x1810",
+          "commandLine": "\\\"C:\\\\Windows\\\\system32\\\\whoami.exe\\\" /all",
+          "targetUserSid": "S-1-0-0",
+          "targetLogonId": "0x0",
+          "parentProcessName": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "mandatoryLabel": "S-1-16-12288"
+        }
+      }
+    },
+    "location": "EventChannel"
+  }
+]

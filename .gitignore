@@ -1,0 +1,15 @@
+# Vagrant
+.vagrant/
+*.log
+
+# Kredensial & output instalasi (JANGAN di-commit)
+output/credentials.txt
+output/wazuh-install.log
+output/*.tar
+
+# Screenshot besar sementara
+docs/screenshots/*.tmp
+
+# OS
+.DS_Store
+Thumbs.db

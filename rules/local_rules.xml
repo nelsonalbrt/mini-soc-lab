@@ -1,0 +1,150 @@
+<!--
+  Custom rules Mini SOC Lab.
+  Range ID: 100100 - 100199 (jangan bentrok dengan rule bawaan Wazuh).
+  Setelah edit, deploy dengan:  vagrant provision wazuh
+  Uji rule tanpa serangan:      sudo /var/ossec/bin/wazuh-logtest
+-->
+
+<group name="local,soc_lab,">
+
+  <!-- ===================== Process Creation (Event 4688) =====================
+       Kenapa parent-nya 67027 (Security 4688) dan bukan Sysmon Event 1?
+       Ruleset bawaan Wazuh punya puluhan child rule untuk grup sysmon_event1
+       (0800-sysmon_id_1.xml, mis. 92057, 92033). Child rule dievaluasi sesuai
+       urutan load dan rule bawaan dimuat lebih dulu, jadi event yang sudah cocok
+       dengan rule bawaan tidak pernah sampai ke custom rule kita (terbukti saat
+       uji: encoded PowerShell ditangkap 92057, rule 100100 diam).
+       Rule 67027 tidak punya child bawaan, jadi semua custom rule pasti dievaluasi.
+       Sysmon tetap dikumpulkan dan memicu rule bawaan (hash, parent process).
+       Regex juga menerima path ber-quote. Decoder eventchannel menyimpan quote sebagai \" (dengan backslash), jadi setelah nama exe dipakai [\\"]* bukan "?
+  -->
+
+  <rule id="100100" level="12">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)powershell(\.exe)?[\\"]*\s.*-(e|ec|en|enc|enco|encod|encode|encodedcommand)\s+[A-Za-z0-9+/=]{20,}</field>
+    <description>SOC-LAB: PowerShell dijalankan dengan encoded command (kemungkinan obfuscation)</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027</id>
+    </mitre>
+  </rule>
+
+  <rule id="100101" level="12">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\bnet1?(\.exe)?[\\"]*\s+user\s+\S+\s+\S+.*\s/add\b</field>
+    <description>SOC-LAB: Akun lokal baru dibuat lewat command line (net user /add)</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100102" level="12">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\bnet1?(\.exe)?[\\"]*\s+localgroup\s+"?administrators"?\s+\S+\s+/add\b</field>
+    <description>SOC-LAB: User ditambahkan ke grup Administrators</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+  </rule>
+
+  <rule id="100103" level="10">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)schtasks(\.exe)?[\\"]*\s+/create\b</field>
+    <description>SOC-LAB: Scheduled task dibuat lewat schtasks (kemungkinan persistence)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
+
+  <rule id="100104" level="12">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)certutil(\.exe)?[\\"]*\s.*-urlcache.*-f\s+"?https?://</field>
+    <description>SOC-LAB: certutil dipakai untuk download file (LOLBin)</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+  </rule>
+
+  <rule id="100105" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(whoami(\.exe)?[\\"]*\s+/all|\bnet1?(\.exe)?[\\"]*\s+group\s+"?domain admins|nltest(\.exe)?[\\"]*\s+/domain_trusts)</field>
+    <description>SOC-LAB: Perintah discovery akun/domain terdeteksi</description>
+    <mitre>
+      <id>T1087</id>
+    </mitre>
+  </rule>
+
+  <rule id="100106" level="13">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(vssadmin(\.exe)?[\\"]*\s+delete\s+shadows|wmic(\.exe)?[\\"]*\s+shadowcopy\s+delete)</field>
+    <description>SOC-LAB: Shadow copy dihapus (indikasi ransomware)</description>
+    <mitre>
+      <id>T1490</id>
+    </mitre>
+  </rule>
+
+  <rule id="100107" level="6">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\bnet1?(\.exe)?[\\"]*\s+(user|localgroup)(\s+"?[^/\s]+"?)?\s*$</field>
+    <description>SOC-LAB: Enumerasi akun/grup lokal (net user / net localgroup)</description>
+    <mitre>
+      <id>T1087.001</id>
+    </mitre>
+  </rule>
+
+  <!-- ===================== Korelasi: brute force Windows ===================== -->
+
+  <!-- 60122 = Windows logon failure (Event 4625). 8x dari IP sama dalam 2 menit. -->
+  <rule id="100130" level="12" frequency="8" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>SOC-LAB: Brute force - 8+ logon gagal dari IP $(win.eventdata.ipAddress) dalam 2 menit</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Logon SUKSES (Event 4624) setelah brute force dari IP yang sama.
+       Dipakai if_group "authentication_success", bukan if_sid 60106. Alasannya:
+       logon jaringan SMB yang sukses ditangkap rule bawaan 92652 (NTLM remote
+       logon), bukan 60106. Kedua rule sama-sama di grup authentication_success,
+       jadi if_group menangkap dua-duanya. (Terbukti saat uji: 100131 diam karena
+       event sukses "direbut" 92652 - pola yang sama seperti rule proses.) -->
+  <rule id="100131" level="14" timeframe="300">
+    <if_group>authentication_success</if_group>
+    <if_matched_sid>100130</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>SOC-LAB: Login SUKSES setelah brute force dari IP $(win.eventdata.ipAddress) - akun kemungkinan dibobol</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+  <!-- ===================== Tuning false positive ===================== -->
+
+  <!-- 92213 (level 15) "Executable file dropped in folder commonly used by malware"
+       terpicu tiap kali PowerShell mengecek AppLocker/execution policy: PowerShell
+       menulis file uji __PSScriptPolicyTest_<acak>.ps1 di %TEMP%. Saat uji lab
+       muncul belasan alert level 15 palsu per jam. File ini dibuat oleh
+       powershell.exe / wsmprovhost.exe (PowerShell remoting) sendiri, jadi
+       diturunkan ke level 0. Path + proses pembuat dua-duanya harus cocok. -->
+  <rule id="100140" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\AppData\\+Local\\+Temp\\+__PSScriptPolicyTest_[a-z0-9]+\.[a-z0-9]+\.ps1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(WindowsPowerShell\\+v1\.0\\+powershell|system32\\+wsmprovhost)\.exe$</field>
+    <description>SOC-LAB tuning: file uji execution policy PowerShell (__PSScriptPolicyTest), bukan malware</description>
+  </rule>
+
+  <!-- ===================== FIM: folder rahasia lab ===================== -->
+
+  <rule id="100120" level="10">
+    <if_group>syscheck</if_group>
+    <field name="file" type="pcre2">(?i)^c:\\labsecrets\\</field>
+    <description>SOC-LAB: File di folder rahasia C:\LabSecrets berubah/ditambah/dihapus</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+  </rule>
+
+</group>
